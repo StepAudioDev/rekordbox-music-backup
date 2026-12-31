@@ -1,0 +1,80 @@
+# macOS and Xcode
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.xcodeproj/project.xcworkspace/
+DerivedData/
+.build/
+build/
+*.xcarchive/
+*.xcresult/
+*.app/
+*.dSYM/
+*.ipa
+*.dmg
+*.log
+*.swp
+.idea/
+.vscode/
+
+# Credentials, provisioning and local overrides
+.env
+.env.*
+*.pem
+*.key
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.local.xcconfig
+*credentials*.json
+*token*.json
+*token*.txt
+*secret*.json
+secrets/
+
+# Library exports, state and diagnostics
+.rekordbox_backup_state.json
+.rmb-*
+*.partial
+*.csv
+*.xml
+*.zip
+*.backup
+*.db
+*.db-*
+*.sqlite*
+*.DAT
+*.EXT
+*.2EX
+*.m3u*
+*Diagnostics.txt
+MusicCatalog_*.json
+DBSnapshot_*.json
+DBPart_*
+RB6 Backup/
+Rekordbox Database/
+Music Catalog/
+XML Backup/
+Music/
+Backups/
+
+# Audio
+*.mp3
+*.wav
+*.wave
+*.aif
+*.aiff
+*.flac
+*.m4a
+*.aac
+*.alac
+*.ogg
+*.opus
+*.wma
