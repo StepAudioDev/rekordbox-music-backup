@@ -1,0 +1,47 @@
+name: macOS build and tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: Release build and synthetic tests
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check toolchain
+        run: |
+          sw_vers
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          xcrun swiftc --version
+
+      - name: Build unsigned macOS app
+        run: |
+          xcodebuild -project "Rekordbox Music Backup.xcodeproj" \
+            -scheme "Rekordbox Music Backup" -configuration Release \
+            -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Run local backup and simulated cloud tests
+        run: |
+          env -u RB6_TEST_VOLUME -u RB6_TEST_ZIP -u RB6_EXPECT_FAT bash Tests/run.sh
