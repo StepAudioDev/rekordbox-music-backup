@@ -67,8 +67,12 @@ The checks cover repeat backups, corruption detection, interrupted writes, resum
 
 Include the macOS and Xcode versions, steps to reproduce and the test result. Use synthetic fixtures. Remove tokens, signed URLs, personal paths and library data from diagnostics before sharing them.
 
-## License and affiliation
+## License
 
 Rekordbox Music Backup is available under the [MIT License](LICENSE). Copyright © 2026 StepAudioDev.
 
-This is an independent project. Product names belong to their respective owners.
+## Disclaimer
+
+Rekordbox Music Backup is an independent open-source utility developed by StepAudioDev. It is not affiliated with, endorsed by, sponsored by or officially connected to AlphaTheta Corporation or Pioneer DJ.
+
+rekordbox is a trademark or registered trademark of AlphaTheta Corporation. References to rekordbox describe compatibility with its library exports and backup formats. All other trademarks and product names belong to their respective owners.
